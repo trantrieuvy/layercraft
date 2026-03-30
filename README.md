@@ -23,13 +23,13 @@ It lets you **define exactly which adapter architecture each attention layer sho
 ## Installation
 
 ```bash
-pip install -e /path/to/layercraft
+pip install git+https://github.com/trantrieuvy/layercraft.git
 ```
 
 Or from a cloned repo:
 
 ```bash
-git clone https://github.com/<your-org>/layercraft.git
+git clone https://github.com/trantrieuvy/layercraft.git
 cd layercraft
 pip install -e .
 ```
