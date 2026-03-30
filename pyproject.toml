@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layercraft"
+version = "0.1.0"
+description = "A framework for configuring and injecting adapter layers into transformer models"
+requires-python = ">=3.8"
+dependencies = [
+    "torch>=1.9",
+    "pydantic>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "transformers"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["layercraft*"]

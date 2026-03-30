@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"name": "lora_t",
+			"path": "../../lora_t"
+		}
+	],
+	"settings": {}
+}

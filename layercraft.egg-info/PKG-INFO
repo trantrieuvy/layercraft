@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: layercraft
+Version: 0.1.0
+Summary: A framework for configuring and injecting adapter layers into transformer models
+Requires-Python: >=3.8
+Requires-Dist: torch>=1.9
+Requires-Dist: pydantic>=1.10
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: transformers; extra == "dev"
