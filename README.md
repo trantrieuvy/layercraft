@@ -1,5 +1,9 @@
 # layercraft
 
+<p align="center">
+  <img src="layercraft_figure.png" alt="layercraft — per-layer adapter customization" width="500">
+</p>
+
 A lightweight Python framework for attaching fully customizable adapter layers to transformer attention modules. Rather than being locked into a single LoRA configuration across your entire model, layercraft gives you per-layer control over what kind of adapter each attention layer receives — and whether it receives one at all.
 
 ## Why layercraft?
