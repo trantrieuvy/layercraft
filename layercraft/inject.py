@@ -221,6 +221,7 @@ def inject_adapters(
                 T_local = GlobalT(r=r, T_type=this_type)
 
         adapter = _build_adapter(module, this_type, r, alpha, dropout, T_local)
+        adapter = adapter.to(module.weight.device)  # match device of original Linear
         parent = _get_parent(model, name)
         setattr(parent, child_name, adapter)
         count += 1

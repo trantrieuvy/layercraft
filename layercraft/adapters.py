@@ -60,8 +60,9 @@ class LoRAAdapter(nn.Module):
         return self.scaling * (self.B @ self.T.matrix() @ self.A)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        W = self.linear.weight + self.deltaW()
-        return F.linear(self.dropout(x), W, self.linear.bias)
+        base_out = F.linear(x, self.linear.weight, self.linear.bias)
+        lora_out = F.linear(self.dropout(x), self.deltaW())
+        return base_out + lora_out
 
 
 class LoRA_SHIM_Adapter(nn.Module):
@@ -101,8 +102,9 @@ class LoRA_SHIM_Adapter(nn.Module):
         return self.scaling * (self.B @ self.T.matrix() @ self.A)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        W = self.linear.weight + self.deltaW()
-        return F.linear(self.dropout(x), W, self.linear.bias)
+        base_out = F.linear(x, self.linear.weight, self.linear.bias)
+        lora_out = F.linear(self.dropout(x), self.deltaW())
+        return base_out + lora_out
 
 
 class LoRA_BABA_Adapter(nn.Module):
@@ -153,8 +155,9 @@ class LoRA_BABA_Adapter(nn.Module):
         return self.scaling * (self.B2 @ self.A2 @ self.B1 @ self.A1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        W = self.linear.weight + self.deltaW()
-        return F.linear(self.dropout(x), W, self.linear.bias)
+        base_out = F.linear(x, self.linear.weight, self.linear.bias)
+        lora_out = F.linear(self.dropout(x), self.deltaW())
+        return base_out + lora_out
 
 
 class LoRANonLinearAdapter(nn.Module):

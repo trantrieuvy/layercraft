@@ -47,6 +47,7 @@ from .utils import (
     mark_only_adapters_trainable,
     adapter_state_dict,
     load_adapter_state_dict,
+    merge_adapters,
     count_parameters,
 )
 
@@ -81,5 +82,6 @@ __all__ = [
     "mark_only_adapters_trainable",
     "adapter_state_dict",
     "load_adapter_state_dict",
+    "merge_adapters",
     "count_parameters",
 ]

@@ -81,6 +81,43 @@ def load_adapter_state_dict(model: nn.Module, state_dict: Dict[str, torch.Tensor
             raise KeyError(f"Parameter {name!r} not found in model")
 
 
+def merge_adapters(model: nn.Module) -> nn.Module:
+    """
+    Merge adapter weights into base model weights and remove adapter wrappers.
+
+    For each adapter module: ``W_base += deltaW``, then replace the adapter
+    with the original ``nn.Linear`` (now carrying the merged weights).
+
+    This is the layercraft equivalent of PEFT's ``model.merge_and_unload()``.
+
+    Only works for adapters that have a ``deltaW()`` method (LoRAAdapter,
+    LoRA_SHIM_Adapter, LoRA_BABA_Adapter).  Nonlinear adapters cannot be
+    merged because their forward pass is inherently non-linear.
+    """
+    # Collect (name → adapter) first; mutating during iteration is unsafe
+    adapters_to_merge = []
+    for name, module in model.named_modules():
+        if isinstance(module, ADAPTER_TYPES) and hasattr(module, "deltaW"):
+            adapters_to_merge.append((name, module))
+
+    for name, adapter in adapters_to_merge:
+        with torch.no_grad():
+            adapter.linear.weight.data += adapter.deltaW().data
+
+        # Navigate to parent and replace the adapter with the merged linear
+        parts = name.split(".")
+        parent = model
+        for p in parts[:-1]:
+            parent = getattr(parent, p)
+        setattr(parent, parts[-1], adapter.linear)
+
+    # Unfreeze all parameters (the model is now a regular model)
+    for p in model.parameters():
+        p.requires_grad = True
+
+    return model
+
+
 def count_parameters(model: nn.Module) -> Dict[str, int]:
     """
     Count total, trainable, and frozen parameters.
